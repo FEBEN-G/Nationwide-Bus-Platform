@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modules\Ticketing\Ticketing.API\Ticketing.API.csproj" />
+    <ProjectReference Include="..\Modules\Identity\Identity.API\Identity.API.csproj" />
+    <ProjectReference Include="..\Modules\Provider\Provider.API\Provider.API.csproj" />
+    <ProjectReference Include="..\Modules\Payment\Payment.API\Payment.API.csproj" />
+    <ProjectReference Include="..\Modules\CustomerExperience\CustomerExperience.API\CustomerExperience.API.csproj" />
+    <ProjectReference Include="..\Modules\Support\Support.API\Support.API.csproj" />
+    <ProjectReference Include="..\Modules\Notification\Notification.API\Notification.API.csproj" />
+  </ItemGroup>
+
+</Project>
