@@ -12,6 +12,13 @@ using Identity.Infrastructure;
 using Provider.Infrastructure;
 using Ticketing.Infrastructure;
 using Payment.Infrastructure;
+using Tracking.Infrastructure;
+using Analytics.Infrastructure;
+using Fraud.Infrastructure;
+using Tracking.API.Endpoints;
+using Analytics.API.Endpoints;
+using Fraud.API.Endpoints;
+using Tracking.Infrastructure.Services.Hubs;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,14 +43,21 @@ builder.Services.AddPaymentModule(builder.Configuration, dbOptions);
 builder.Services.AddCustomerExperienceModule(builder.Configuration, dbOptions);
 builder.Services.AddSupportModule(builder.Configuration, dbOptions);
 builder.Services.AddNotificationModule(builder.Configuration, dbOptions);
+builder.Services.AddTrackingModule(builder.Configuration, dbOptions);
+builder.Services.AddAnalyticsModule(builder.Configuration, dbOptions);
+builder.Services.AddFraudModule(builder.Configuration, dbOptions);
+
+builder.Services.AddSignalR();
 
 // Consolidated MediatR Registration to avoid overrides
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(
     typeof(Identity.Application.Commands.RegisterUser.RegisterUserCommand).Assembly,
     typeof(CustomerExperience.Application.Commands.SubmitReview.SubmitReviewCommand).Assembly,
     typeof(Support.Application.Commands.OpenDispute.OpenDisputeCommand).Assembly,
-    typeof(Notification.Application.Queries.GetUserNotifications.GetUserNotificationsQuery).Assembly
-    // Add others as needed
+    typeof(Notification.Application.Queries.GetUserNotifications.GetUserNotificationsQuery).Assembly,
+    typeof(Tracking.Application.Commands.UpdateTripLocation.UpdateTripLocationCommand).Assembly,
+    typeof(Analytics.Application.Commands.GenerateDashboard.GenerateDashboardCommand).Assembly,
+    typeof(Fraud.Application.Commands.DetectFraud.DetectFraudCommand).Assembly
 ));
 
 var app = builder.Build();
@@ -64,6 +78,11 @@ app.MapPaymentEndpoints();
 app.MapReviewsEndpoints();
 app.MapDisputesEndpoints();
 app.MapNotificationsEndpoints();
+app.MapTrackingEndpoints();
+app.MapAnalyticsEndpoints();
+app.MapFraudEndpoints();
+
+app.MapHub<TrackingHub>("/hubs/tracking");
 
 app.Run();
 

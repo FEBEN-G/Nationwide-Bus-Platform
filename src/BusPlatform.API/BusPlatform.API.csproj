@@ -9,6 +9,7 @@
   <ItemGroup>
     <PackageReference Include="MediatR" Version="14.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.0" />
   </ItemGroup>
 
@@ -20,6 +21,15 @@
     <ProjectReference Include="..\Modules\CustomerExperience\CustomerExperience.API\CustomerExperience.API.csproj" />
     <ProjectReference Include="..\Modules\Support\Support.API\Support.API.csproj" />
     <ProjectReference Include="..\Modules\Notification\Notification.API\Notification.API.csproj" />
+    <ProjectReference Include="..\Modules\Tracking\Tracking.API\Tracking.API.csproj" />
+    <ProjectReference Include="..\Modules\Analytics\Analytics.API\Analytics.API.csproj" />
+    <ProjectReference Include="..\Modules\Fraud\Fraud.API\Fraud.API.csproj" />
+    <ProjectReference Include="..\Modules\Tracking\Tracking.Infrastructure\Tracking.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Tracking\Tracking.Application\Tracking.Application.csproj" />
+    <ProjectReference Include="..\Modules\Analytics\Analytics.Infrastructure\Analytics.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Analytics\Analytics.Application\Analytics.Application.csproj" />
+    <ProjectReference Include="..\Modules\Fraud\Fraud.Infrastructure\Fraud.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Fraud\Fraud.Application\Fraud.Application.csproj" />
   </ItemGroup>
 
 </Project>
